@@ -1,0 +1,37 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.zhiyuanvision-lang/tokenlid-token",
+  "title": "Token Cost Estimate & Budget Limit · TokenLid",
+  "description": "Token cost estimate and budget limit: estimate a task's cost before it runs from past sessions,.",
+  "version": "0.1.0",
+  "websiteUrl": "https://zhiyuanv.com/tokenlid.html",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/zhiyuanvision-lang/token-cost-budget-limit-tokenlid/main/assets/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/zhiyuanvision-lang/token-cost-budget-limit-tokenlid",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "token-cost-budget-limit-tokenlid-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ]
+    }
+  ]
+}

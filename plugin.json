@@ -1,0 +1,40 @@
+{
+  "name": "tokenlid",
+  "displayName": "Token Cost Estimate & Budget Limit · TokenLid",
+  "version": "0.1.0",
+  "description": "Token cost estimate and budget limit: estimate a task's cost before it runs from past sessions, add up spend with DeepSeek peak, off-peak and cache rates, warn at 80% and stop tool calls at 100% in DeepSeek Harness and Claude Code.",
+  "author": {
+    "name": "Zhiyuan Vision",
+    "email": "contact@zhiyuanv.com",
+    "url": "https://zhiyuanv.com"
+  },
+  "homepage": "https://zhiyuanv.com/tokenlid.html",
+  "license": "MIT",
+  "keywords": [
+    "Token费用",
+    "费用预估",
+    "预算止损",
+    "超预算",
+    "止损",
+    "预算",
+    "费用",
+    "token cost",
+    "budget limit",
+    "token",
+    "token usage",
+    "cost",
+    "budget",
+    "spend limit",
+    "api cost",
+    "runaway agent",
+    "deepseek api",
+    "usage tracker",
+    "ccusage",
+    "mcp",
+    "tokenlid",
+    "用量",
+    "token花费",
+    "超预算停止"
+  ],
+  "repository": "https://github.com/zhiyuanvision-lang/token-cost-budget-limit-tokenlid"
+}

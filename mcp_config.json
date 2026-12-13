@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "tokenlid": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "token-cost-budget-limit-tokenlid-mcp@0.1.0",
+        "mcp"
+      ]
+    }
+  }
+}
