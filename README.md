@@ -9,7 +9,7 @@ Token cost estimate and budget limit: estimate a task's cost before it runs from
 - Account for DeepSeek peak, off-peak and cache-hit rates
 - Warn at 80% of the task budget; stop further tool calls at 100% in DeepSeek Harness and Claude Code
 - Refuse the same tool call with the same arguments repeated 4 times in a row
-- Usage data is read from your computer and never uploaded
+- Session logs and token counts are read on your computer and never uploaded
 
 # Token费用预估与预算止损 · TokenLid
 
