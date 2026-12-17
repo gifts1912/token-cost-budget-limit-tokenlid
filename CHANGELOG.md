@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+## 0.1.4 (2026-12-17)
+
+- Update public repository and issue tracker links to `https://github.com/gifts1912`.
+
+- Estimates and past-cost reports are free for the first 5 uses, without sign-in. Estimating the same task again within two hours is the same use; the built-in example never counts. Budgets, warnings and stops stay free.
+- Buying shows the WeChat Pay code at once, also inside Claude and Antigravity. Pro unlocks on payment; linking an email comes afterwards.
+- Fixed: `tokenlid install cursor` installs into Cursor only, the same as `--hosts cursor`; an unknown host name is an error (exit code 2) instead of installing everywhere. The same goes for `uninstall`.
+- Fixed: `cost` reports extra files instead of ignoring them.
+
 ## 0.1.2 (2026-12-14)
 
 - Pro (cost estimates and past-cost reports) is now a subscription: ¥3.9 / month in mainland China or $19.9 / year elsewhere, with a 7-day free trial for new subscribers after signing up (nothing is charged for the first 7 days; cancel any time). The trial without an account is gone: without Pro, budgets, warnings, stops and the price table keep working, and estimates say that they need Pro instead of that a trial ended. Earlier one-time purchases remain valid forever.
