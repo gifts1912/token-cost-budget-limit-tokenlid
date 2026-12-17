@@ -1,0 +1,72 @@
+{
+  "name": "dsh-token-cost-budget-limit-tokenlid",
+  "version": "0.1.5",
+  "description": "Token cost estimate and budget limit: estimate a task's cost before it runs from past sessions, add up spend with DeepSeek peak, off-peak and cache rates, warn at 80% and stop tool calls at 100% in DeepSeek Harness and Claude Code.",
+  "homepage": "https://zhiyuanv.com/tokenlid.html",
+  "author": "Zhiyuan Vision (北京智元视界科技有限公司)",
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "Token费用",
+    "费用预估",
+    "预算止损",
+    "超预算",
+    "止损",
+    "预算",
+    "费用",
+    "token cost",
+    "budget limit",
+    "token",
+    "token usage",
+    "cost",
+    "budget",
+    "spend limit",
+    "api cost",
+    "runaway agent",
+    "deepseek api",
+    "usage tracker",
+    "ccusage",
+    "mcp",
+    "tokenlid",
+    "用量",
+    "token花费",
+    "超预算停止"
+  ],
+  "type": "module",
+  "engines": {
+    "dsh": ">=0.2.0-0 <1.0.0"
+  },
+  "exports": {
+    ".": "./host.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "host.js",
+    "client.js",
+    "bin",
+    "locale/*.json",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "THIRD_PARTY_NOTICES.txt"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-sidebar-documentpreview",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  }
+}

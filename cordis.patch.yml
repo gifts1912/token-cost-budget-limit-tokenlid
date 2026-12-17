@@ -1,0 +1,3 @@
+- insert:
+    - id: tokenlid
+      name: dsh-token-cost-budget-limit-tokenlid
