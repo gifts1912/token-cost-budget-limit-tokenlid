@@ -1,8 +1,13 @@
 {
   "name": "dsh-token-cost-budget-limit-tokenlid",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Token cost estimate and budget limit: estimate a task's cost before it runs from past sessions, add up spend with DeepSeek peak, off-peak and cache rates, warn at 80% and stop tool calls at 100% in DeepSeek Harness and Claude Code.",
   "homepage": "https://zhiyuanv.com/tokenlid.html",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gifts1912/token-cost-budget-limit-tokenlid.git",
+    "directory": "packages/harness"
+  },
   "author": "Zhiyuan Vision (北京智元视界科技有限公司)",
   "license": "MIT",
   "keywords": [

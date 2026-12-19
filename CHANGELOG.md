@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.1.7 (2026-12-19)
+
+- DeepSeek Harness: the npm package now names its source repository, which the in-app plugin market needs to list it.
+- DeepSeek Harness: copying from the panel works, and the welcome strip no longer covers other plugins' strips or the chat box.
+- Buying: the buy button and price stay in view in a narrow panel, and you can pay by card inside the panel.
+- A notice appears when a newer version is available.
+
 ## 0.1.6 (2026-12-17)
 
 - Fixed: in VS Code, links in the panel (the website, buying, other tools) did nothing. They now open in your browser after VS Code asks once.
