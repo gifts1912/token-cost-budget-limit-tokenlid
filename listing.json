@@ -4,16 +4,17 @@
   "displayNameShort": "Token Budget · TokenLid",
   "displayNameZh": "Token费用预估与预算止损 · TokenLid",
   "displayNameMiniZh": "费用预估·TokenLid",
-  "description": "Token cost estimate and budget limit: estimate a task's cost before it runs from past sessions, add up spend with DeepSeek peak, off-peak and cache rates, warn at 80% and stop tool calls at 100% in DeepSeek Harness and Claude Code.",
-  "descriptionZh": "Token费用预估与预算止损：开跑前按本机历史预估花费，按 DeepSeek 峰谷与缓存价逐步累计，80% 提醒；在 DeepSeek Harness 和 Claude Code 里到 100% 叫停工具调用。",
-  "githubDescription": "Token cost estimate & budget limit plugin for DeepSeek Harness, VS Code, Cursor & Claude Code. DeepSeek Harness Token费用预估与预算止损插件：estimate a task's cost from past sessions, track DeepSeek peak, off-peak and cache prices; stop tool calls at 100% in DeepSeek Harness and Claude Code.",
+  "description": "Token cost estimate and budget limit: estimate a task's cost before it runs from past sessions, add up spend (subagents included) with DeepSeek peak, off-peak and cache rates, warn at 80% and stop tool calls at 100% in DeepSeek Harness and Claude Code.",
+  "descriptionZh": "Token费用预估与预算止损：开跑前按本机历史预估花费，按 DeepSeek 峰谷价和缓存价逐步累计，子代理也算在内；80% 提醒，在 DeepSeek Harness 和 Claude Code 里到 100% 叫停工具调用。",
+  "githubDescription": "Token cost estimate & budget limit plugin for DeepSeek Harness, VS Code, Cursor & Claude Code. DeepSeek Harness Token费用预估与预算止损插件：estimate a task's cost from past sessions, track DeepSeek peak, off-peak and cache prices, subagents included; stop tool calls at 100% in DeepSeek Harness and Claude Code.",
   "capabilities": [
     "Estimate a task's cost range before it runs from your own past sessions",
     "Add up each task's token spend step by step on your computer",
     "Account for DeepSeek peak, off-peak and cache-hit rates",
     "Warn at 80% of the task budget; stop further tool calls at 100% in DeepSeek Harness and Claude Code",
     "Refuse the same tool call with the same arguments repeated 4 times in a row",
-    "Session logs and token counts are read on your computer and never uploaded"
+    "Session logs and token counts are read on your computer and never uploaded",
+    "Count subagents in the task that started them, and count history copied into resumed sessions only once"
   ],
   "capabilitiesZh": [
     "开跑前根据本机历史会话，预估这次任务的费用区间",
@@ -21,7 +22,8 @@
     "计入 DeepSeek 高峰、空闲时段和缓存命中的不同价格",
     "到任务预算 80% 时提醒；在 DeepSeek Harness 和 Claude Code 里到 100% 叫停后续工具调用",
     "同一个工具、参数完全相同的调用连续第 4 次时不再执行",
-    "用量数据只在本机读取，不上传服务器"
+    "用量数据只在本机读取，不上传服务器",
+    "子代理的花费算进派它的任务，续接会话里复制的旧记录只算一次"
   ],
   "keywords": [
     "Token费用",

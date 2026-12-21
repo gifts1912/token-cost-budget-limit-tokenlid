@@ -1,6 +1,6 @@
 # Token Cost Estimate & Budget Limit · TokenLid
 
-Token cost estimate and budget limit: estimate a task's cost before it runs from past sessions, add up spend with DeepSeek peak, off-peak and cache rates, warn at 80% and stop tool calls at 100% in DeepSeek Harness and Claude Code.
+Token cost estimate and budget limit: estimate a task's cost before it runs from past sessions, add up spend (subagents included) with DeepSeek peak, off-peak and cache rates, warn at 80% and stop tool calls at 100% in DeepSeek Harness and Claude Code.
 
 ## Features
 
@@ -10,6 +10,7 @@ Token cost estimate and budget limit: estimate a task's cost before it runs from
 - Warn at 80% of the task budget; stop further tool calls at 100% in DeepSeek Harness and Claude Code
 - Refuse the same tool call with the same arguments repeated 4 times in a row
 - Session logs and token counts are read on your computer and never uploaded
+- Count subagents in the task that started them, and count history copied into resumed sessions only once
 
 # Token费用预估与预算止损 · TokenLid
 
@@ -17,26 +18,27 @@ Token cost estimate and budget limit: estimate a task's cost before it runs from
 
 ## 能做什么
 
-- **开跑前预估**：拿任务说明和本机历史任务比相似度（中文按字的二元组、英文按词），取相似的任务（没有相似的就取最近 30 个），把它们用掉的 token 数按你选的模型和**现在**的时段价格重新计价，给出 P25–P90 区间和中位数；DeepSeek 模型还会说现在是不是高峰、几点切换、换个时段跑大约多少钱。历史来源：DeepSeek Harness 的 `~/.dsh/sessions/**/session.v4.jsonl.zstd` 和 Claude Code 的 `~/.claude/projects/**/*.jsonl`。
+- **开跑前预估**：拿任务说明和本机历史任务比相似度（中文按字的二元组、英文按词，到处都有的词分量小），取相似的任务，历史够多时再掺进说明长短接近的（没有相似的就取最近 30 个），把它们用掉的 token 数按你选的模型和**现在**的时段价格重新计价，给出 P25–P90 区间和中位数；DeepSeek 模型还会说现在是不是高峰、几点切换、换个时段跑大约多少钱。历史来源：DeepSeek Harness 的 `~/.dsh/sessions`、Claude Code 的 `~/.claude/projects` 和 Codex 的 `~/.codex/sessions`。
 - **按任务计费**：用户发一条消息算一个新任务；只回复“继续”“接着做”“continue”之类算给当前任务追加预算（默认追加原预算的一半），不另开任务。
+- **算得对**：续接、分叉会话时复制过去的旧记录只算一次；子代理的花费算进派它的任务；失败重试、压缩上下文的请求也计。
 - **到线就停**（见下表，各宿主能做到的不一样）：80% 提醒；100% 拒绝后续工具调用，拒绝理由告诉模型停下来汇报进度；DeepSeek Harness 里到 120%（可调）连模型请求也暂停。
 - **循环检测**：同一个工具、参数完全相同的调用连续第 4 次（可调）不执行。只比较参数的散列值，不保存参数原文。
-- **查历史**：最近各个任务花了多少、调用了几次模型和工具。只列数字。
-- **价格表**：内置 DeepSeek 和 Claude 的官方价，可以在设置里补充或覆盖。
+- **查历史**：最近各个任务花了多少、调用了几次模型和工具；页面上还有今天和近 7 天的合计。只列数字。
+- **价格表**：内置 DeepSeek、Claude 和 OpenAI 的官方价，可以在 `~/.tokenlid/settings.json` 的 `prices` 里补充或覆盖。
 
 ## 各宿主能做到什么
 
 | 宿主 | 预估、查历史 | 提醒 | 到 100% 叫停 | 怎么做到的 |
 | --- | --- | --- | --- | --- |
 | DeepSeek Harness | ✓ | 右侧栏面板变色 | ✓ 拒绝工具调用；到 120% 暂停模型请求 | 插件包 `dsh-token-cost-budget-limit-tokenlid` 监听 `session/event` 计费，在 `tools/pre-execute` 返回拒绝，在 `llm/stream` 不发出请求 |
-| Claude Code | ✓ | 过 80% 时显示一行提示 | ✓ 拒绝工具调用；**拦不住只输出文字的回复** | 插件里的 `UserPromptSubmit` 和 `PreToolUse` 钩子：读本会话日志里新增的 usage，超了就返回 `deny` |
+| Claude Code | ✓ | 过 80% 时显示一行提示 | ✓ 拒绝工具调用；**拦不住只输出文字的回复** | 插件里的 `UserPromptSubmit` 和 `PreToolUse` 钩子：读本会话和它的子代理日志里新增的 usage，超了就返回 `deny` |
 | Cursor、Codex | ✓ | 只能问 `get_budget_status` | ✗ 不能自动叫停 | 只有 MCP 工具，没有可用的拦截钩子 |
 
 `tokenlid install` 装到 Claude Code 时，会同时把这两个钩子写进 `~/.claude/settings.json`（`uninstall` 时撤掉，别人的钩子不动）。Claude Code 插件包（`dist/claude-code/tokenlid`）自带同样的钩子，两种装法只用一种，否则同一次调用会被记两遍。
 
 ## 价格
 
-价格表查询日期 **2026-12-11**，以官方页面为准：
+价格表查询日期 **2026-12-21**，以官方页面为准：
 
 - DeepSeek（元 / 百万 tokens，[官方价格页](https://api-docs.deepseek.com/zh-cn/quick_start/pricing)）：
 
@@ -47,8 +49,9 @@ Token cost estimate and budget limit: estimate a task's cost before it runs from
   | deepseek-v4-pro | 高峰 | 0.30 | 9 | 27 |
   | deepseek-v4-pro | 空闲 | 0.15 | 4.5 | 13.5 |
 
-  高峰：北京时间周一至周五（不含法定节假日）9:00–12:00、14:00–18:00，其余为空闲时段。旧名 deepseek-v4-flash 按 Flash 计。内置 2027 年法定节假日（[国务院办公厅通知](https://www.gov.cn/zhengce/content/202611/content_7085101.htm)）；调休上班的周末按“周一至周五”的字面算空闲。
-- Claude（美元 / 百万 tokens，[Anthropic 价格页](https://platform.claude.com/docs/en/about-claude/pricing)）：输入、5 分钟和 1 小时缓存写入、缓存命中、输出分别计价。
+  高峰：北京时间周一至周五（不含法定节假日）9:00–12:00、14:00–18:00，其余为空闲时段。旧名 deepseek-v4-flash 按 Flash 计。内置 2026、2027 年法定节假日（2027 年依据：[国务院办公厅通知](https://www.gov.cn/zhengce/content/202611/content_7085101.htm)）；调休上班的周末按“周一至周五”的字面算空闲。
+- Claude（美元 / 百万 tokens，[Anthropic 价格页](https://platform.claude.com/docs/en/about-claude/pricing)）：输入、5 分钟和 1 小时缓存写入、缓存命中、输出分别计价；Haiku 5.5 超过 10 万 tokens 的请求、加速模式按官方的另一档价。
+- OpenAI（美元 / 百万 tokens，[OpenAI 价格页](https://developers.openai.com/api/docs/pricing)）：给 Codex 的日志计价，输入超过 27.2 万 tokens 的请求按长上下文价。
 
 金额都是按 **API 官方价**折算的。用 DeepSeek 账号登录、Claude 订阅套餐、赠送额度时，实际扣费方式不同，仅供参考。人民币和美元之间按设置里的汇率（默认 7.1）折算。
 
@@ -66,7 +69,7 @@ Token cost estimate and budget limit: estimate a task's cost before it runs from
 
 ## 用法
 
-- **DeepSeek Harness**：装插件包后，右下角提示条里点“本会话预算”打开右侧栏面板，“体验示例”用的是随包的虚构数据。指令：
+- **DeepSeek Harness**：装插件包后，点会话标题栏右侧的“预算”打开本会话的面板；第一次用时右下角还有一条提示，“体验示例”用的是随包的虚构数据。指令：
 
   ```
   /tokenlid                    本会话当前任务花了多少
@@ -94,10 +97,12 @@ Token cost estimate and budget limit: estimate a task's cost before it runs from
 ## 局限
 
 - 预估只看本机历史：没有历史时给不出区间；任务说明写得越像以前做过的事，参考价值越大。
-- 子代理在 DeepSeek Harness 里是单独的会话，各自按任务计费，不计入发起它的主任务。
+- 子代理和主任务共用一份预算；几个子代理同时跑时，已经发出去的请求收不回来，花费可能略超预算。
+- 预估给的是参考区间：拿真实日志回测，约六成任务的实际花费落在区间里。
+- 日志很多时，第一次预估或查历史要读几秒。
 - Claude Code 里只在工具调用前检查，模型一次回复里花掉的钱要等到下一次工具调用才算进去；纯文字回复拦不住。
 - 价格表和节假日表需要随官方调整更新（内置的节假日只到 2027 年；之后的年份只按周一至周五判断）。
-- 不认识的模型只计次数、不计金额，可以在 `settings.json` 的 `prices` 里补上。
+- 不认识的模型（包括价格表还没收的新型号）只计次数、不计金额，可以在 `settings.json` 的 `prices` 里补上。
 
 ## Install
 

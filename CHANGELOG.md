@@ -2,24 +2,36 @@
 
 ## Unreleased
 
+## 0.1.11 (2026-12-21)
+
+- On a slow or dead network the page no longer waits for the account answer: its buttons work at once, instead of after up to 8 seconds.
+- Costs are now counted once: history copied into a resumed or forked session is no longer added again, and very large logs are no longer skipped.
+- Subagents count. Their spend is part of the task that started them, and in DeepSeek Harness they share that task's budget instead of each getting a full one.
+- Codex sessions are included in estimates and past costs, priced with OpenAI's official rates.
+- DeepSeek Harness on Node.js 22: past sessions are read in full. Before, only the first few records were read, so estimates and past costs missed them.
+- DeepSeek Harness: a Budget button in the session header opens the panel at any time. Before, there was no way back once the welcome strip was closed.
+- DeepSeek Harness: restarting keeps what the current task has already spent, and the last call of a task is always saved.
+- Claude Code: a finished background task no longer resets the task's spend, and the check before each tool call stays fast in long sessions.
+- Estimates weigh the most similar past tasks more, so the range covers the real cost more often.
+- Prices checked on 2026-12-21, with long-context and fast-mode rates. A model that is not in the table is reported as unpriced instead of borrowing an older model's price.
+- The recent-task list updates by itself while the panel is open.
+- The panel shows today's and the last 7 days' spend, lists recent tasks in a table, explains invalid settings, and reads better in dark mode and narrow panels.
+
 ## 0.1.10 (2026-12-21)
 
 - Recommendations: the panel offers other Yunfan tools at the same three moments as every Yunfan plugin: right after a task finishes, after a result has been on screen for a few seconds, and in the account panel's "More tools" list. One card at a time, dismissable with one click, never while you are typing or while a problem needs your attention.
 - The card's slot now docks to the bottom of the window so a counted recommendation was really on screen.
-
 
 ## 0.1.9 (2026-12-21)
 
 - VS Code: the card payment page opens beside the panel instead of over it, so paying no longer hides the panel (with two or more editor groups open it takes a tab as before).
 - Narrow panels: the refund confirmation and error messages are no longer cut off.
 
-
 ## 0.1.8 (2026-12-20)
 
 - Buying by card (outside mainland China): the card form starts loading as soon as the Pro window or the account panel appears, comes back into the panel by itself when it was slow to load, and is drawn dark in a dark panel.
 - VS Code: the card payment page opens in the editor's own browser tab (VS Code 1.109 or later) instead of sending you to the system browser.
 - An account that already has Pro is no longer handed an unpaid order.
-
 
 ## 0.1.7 (2026-12-19)
 
