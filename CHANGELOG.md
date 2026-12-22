@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.1.13 (2026-12-22)
+
+- Fixed: the link that switches the payment window between WeChat Pay and a bank card did nothing.
+- Easier to read: stronger contrast for the example strip and the payment status, and the price note always matches the amount charged.
+
 ## 0.1.12 (2026-12-22)
 
 - Budgets, warnings, stops and loop detection stay free. Estimates and past costs are free 3 times; after that Pro is needed.
