@@ -3,7 +3,7 @@
   "name": "com.zhiyuanv/tokenlid",
   "title": "Token Cost Estimate & Budget Limit · TokenLid",
   "description": "Token cost estimate and budget limit: estimate a task's cost from past sessions before it runs.",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "websiteUrl": "https://zhiyuanv.com/tokenlid.html",
   "icons": [
     {
@@ -19,7 +19,7 @@
     {
       "registryType": "npm",
       "identifier": "token-cost-budget-limit-tokenlid-mcp",
-      "version": "0.1.16",
+      "version": "0.1.17",
       "transport": {
         "type": "stdio"
       },
