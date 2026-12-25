@@ -15,3 +15,5 @@ Usage is read on your computer only (live events and local session logs), never 
 Budgets, warnings, stops and the loop check are free. Estimates and past-cost reports are free for the first 3 uses, without sign-in; after that they need Pro: ¥19.9 lifetime (7-day full refund) in mainland China or $5 lifetime (7-day full refund) elsewhere.
 
 Website: https://zhiyuanv.com/tokenlid.html
+
+To open it without a file, click “+” in the right sidebar and pick the **TokenLid** card.
