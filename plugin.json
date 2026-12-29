@@ -1,7 +1,7 @@
 {
   "name": "tokenlid",
   "displayName": "Token Cost Estimate & Budget Limit · TokenLid",
-  "version": "0.1.22",
+  "version": "0.1.23",
   "description": "Token cost estimate, API cost usage tracker and spend limit: estimate task cost from local history, track DeepSeek API peak/off-peak/cache token usage across subagents, warn at 80% and stop runaway agents at 100%.",
   "author": {
     "name": "Zhiyuan Vision",

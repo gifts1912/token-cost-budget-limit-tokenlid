@@ -1,7 +1,7 @@
 {
   "name": "dsh-token-cost-budget-limit-tokenlid",
-  "version": "0.1.22",
-  "description": "Token cost estimate and budget limit: estimate a task's cost before it runs from past sessions, add up spend with DeepSeek peak, off-peak and cache rates, warn at 80% and stop tool calls at 100% in DeepSeek Harness and Claude Code.",
+  "version": "0.1.23",
+  "description": "Token cost estimate, API cost usage tracker and spend limit: estimate task cost from local history, track DeepSeek API peak/off-peak/cache token usage across subagents, warn at 80% and stop runaway agents at 100%.",
   "homepage": "https://zhiyuanv.com/tokenlid.html",
   "repository": {
     "type": "git",
