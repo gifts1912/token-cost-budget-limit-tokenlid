@@ -4,9 +4,9 @@
   "displayNameShort": "Token Budget · TokenLid",
   "displayNameZh": "Token费用预估与预算止损 · TokenLid",
   "displayNameMiniZh": "费用预估·TokenLid",
-  "description": "Token cost estimate and budget limit: estimate a task's cost before it runs from past sessions, add up spend (subagents included) with DeepSeek peak, off-peak and cache rates, warn at 80% and stop tool calls at 100% in DeepSeek Harness and Claude Code.",
-  "descriptionZh": "Token费用预估与预算止损：开跑前按本机历史预估花费，按 DeepSeek 峰谷价和缓存价逐步累计，子代理也算在内；80% 提醒，在 DeepSeek Harness 和 Claude Code 里到 100% 叫停工具调用。",
-  "githubDescription": "Token cost estimate & budget limit plugin for DeepSeek Harness, VS Code, Cursor & Claude Code. DeepSeek Harness Token费用预估与预算止损插件：estimate a task's cost from past sessions, track DeepSeek peak, off-peak and cache prices, subagents included; stop tool calls at 100% in DeepSeek Harness and Claude Code.",
+  "description": "Token cost estimate, API cost usage tracker and spend limit: estimate task cost from local history, track DeepSeek API peak/off-peak/cache token usage across subagents, warn at 80% and stop runaway agents at 100%.",
+  "descriptionZh": "Token费用预估与预算止损：开跑前按本机历史预估token花费与用量，按DeepSeek峰谷和缓存价累计子代理开销，80%提醒、超预算到100%自动超预算停止工具调用；本机读取日志。",
+  "githubDescription": "Token Cost Estimate & Budget Limit · TokenLid for DeepSeek Harness, Cursor & Claude Code. Token费用预估与预算止损：开跑前按本机历史预估token花费与用量，按DeepSeek峰谷和缓存价累计子代理开销，80%提醒、超预算到100%自动超预算停止工具调用；本机读取日志。",
   "capabilities": [
     "Estimate a task's cost range before it runs from your own past sessions",
     "Add up each task's token spend step by step on your computer",
