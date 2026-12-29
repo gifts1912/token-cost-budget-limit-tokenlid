@@ -1,6 +1,6 @@
 # Token Cost Estimate & Budget Limit · TokenLid
 
-Token cost estimate and budget limit: estimate a task's cost before it runs from past sessions, add up spend (subagents included) with DeepSeek peak, off-peak and cache rates, warn at 80% and stop tool calls at 100% in DeepSeek Harness and Claude Code.
+Token cost estimate, API cost usage tracker and spend limit: estimate task cost from local history, track DeepSeek API peak/off-peak/cache token usage across subagents, warn at 80% and stop runaway agents at 100%.
 
 ## Features
 
