@@ -2,6 +2,8 @@
 
 Token cost estimate, API cost usage tracker and spend limit: estimate task cost from local history, track DeepSeek API peak/off-peak/cache token usage across subagents, warn at 80% and stop runaway agents at 100%.
 
+![TokenLid Live UI Demo](https://www.zhiyuanv.com/gifs/demo-tokenlid-en.gif)
+
 ## Features
 
 - Estimate a task's cost range before it runs from your own past sessions
@@ -15,6 +17,8 @@ Token cost estimate, API cost usage tracker and spend limit: estimate task cost 
 # Token费用预估与预算止损 · TokenLid
 
 给 agent 的每个任务设一个预算：开跑前按你本机的历史会话估一个费用区间；跑的过程中按 DeepSeek 官方价（高峰 / 空闲、缓存命中 / 未命中）逐步累计本任务花了多少；到 80% 提醒，在 DeepSeek Harness 和 Claude Code 里到 100% 拒绝后续工具调用。预估是按历史推算的参考值，不保证实际花费。
+
+![费用预估·TokenLid 真实界面演示](https://www.zhiyuanv.com/gifs/demo-tokenlid-zh.gif)
 
 ## 能做什么
 
