@@ -1,6 +1,6 @@
 {
   "name": "dsh-token-cost-budget-limit-tokenlid",
-  "version": "0.1.27",
+  "version": "0.1.30",
   "description": "Token cost estimate, API cost usage tracker and spend limit: estimate task cost from local history, track DeepSeek API peak/off-peak/cache token usage across subagents, warn at 80% and stop runaway agents at 100%.",
   "homepage": "https://zhiyuanv.com/tokenlid.html",
   "repository": {
